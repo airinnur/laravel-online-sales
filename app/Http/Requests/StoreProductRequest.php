@@ -10,7 +10,7 @@ class StoreProductRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return $this->user()?->role === 'admin';
+        return true && $this->user()?->role === 'admin';
     }
 
     public function rules(): array
