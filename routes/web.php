@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\CheckoutController;
+use App\Http\Controllers\CustomerOrderController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\ProductController as AdminProductController;
@@ -29,6 +31,23 @@ Route::get('/produk/{product:slug}', [ProductCatalogController::class, 'show'])
         ->name('cart.destroy');
 
 });
+
+Route::middleware(['auth', 'role:customer'])->group(function () {
+
+    Route::get('/checkout', [CheckoutController::class, 'index'])
+        ->name('checkout.index');
+
+    Route::post('/checkout', [CheckoutController::class, 'store'])
+        ->name('checkout.store');
+
+    Route::get('/pesanan', [CustomerOrderController::class, 'index'])
+        ->name('orders.index');
+
+    Route::get('/pesanan/{order}', [CustomerOrderController::class, 'show'])
+        ->name('orders.show');
+
+});
+
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
