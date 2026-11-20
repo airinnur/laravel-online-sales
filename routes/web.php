@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\CartController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\ProductController as AdminProductController;
 use App\Http\Controllers\Admin\ShippingServiceController;
@@ -13,6 +14,21 @@ Route::get('/', [ProductCatalogController::class, 'index'])
 
 Route::get('/produk/{product:slug}', [ProductCatalogController::class, 'show'])
     ->name('shop.show');
+    Route::middleware(['auth', 'role:customer'])->group(function () {
+
+    Route::get('/keranjang', [CartController::class, 'index'])
+        ->name('cart.index');
+
+    Route::post('/keranjang/{product}', [CartController::class, 'store'])
+        ->name('cart.store');
+
+    Route::patch('/keranjang/{product}', [CartController::class, 'update'])
+        ->name('cart.update');
+
+    Route::delete('/keranjang/{product}', [CartController::class, 'destroy'])
+        ->name('cart.destroy');
+
+});
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
